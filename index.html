@@ -1,0 +1,72 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Phish-Checker - URL Phishing Detector</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="{% static "css/style.css" %}">
+</head>
+<body class="bg-gradient-phish min-h-screen flex items-center justify-center p-6">
+  <main class="glassmorphism rounded-3xl shadow-2xl p-10 max-w-3xl w-full">
+    <header class="text-center mb-10 animate-fadeInUp">
+      <h1 class="text-5xl font-extrabold text-white mb-2">Phish-Checker</h1>
+      <p class="text-gray-200 text-lg">Detect potentially malicious URLs instantly</p>
+    </header>
+
+    <form class="animate-fadeInUp mb-8" method="POST" >
+      {% csrf_token %}
+      <label for="urlInput" class="block text-white font-semibold mb-3 text-lg">
+        Enter URL to check:
+      </label>
+      <div class="flex flex-col md:flex-row gap-4">
+        <input
+          type="url"
+          id="urlInput"
+          name="url"
+          placeholder="https://example.com/suspicious-link"
+          required
+          class="flex-grow px-5 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-orange-400 focus:border-orange-500 text-gray-900"
+        />
+        <button
+          type="submit"
+          class="bg-orange-500 hover:bg-orange-600 text-white font-semibold rounded-lg px-8 py-3 transition-colors duration-200"
+        >
+          Analyze
+        </button>
+      </div>
+    </form>
+
+    <section id="result" class="hidden animate-fadeInUp bg-white bg-opacity-20 rounded-xl p-6 text-white">
+      <h2 class="text-2xl font-bold mb-4" id="resultTitle">Result Title</h2>
+      <p class="mb-4" id="resultDescription">Detailed description of the URL analysis goes here.</p>
+      <dl class="grid grid-cols-1 md:grid-cols-3 gap-6 text-sm">
+        <div>
+          <dt class="font-semibold">URL Length</dt>
+          <dd id="urlLength">--</dd>
+        </div>
+        <div>
+          <dt class="font-semibold">Domain</dt>
+          <dd id="domain">--</dd>
+        </div>
+        <div>
+          <dt class="font-semibold">Risk Score</dt>
+          <dd id="riskScore">--</dd>
+        </div>
+      </dl>
+      <div class="mt-6">
+        <strong>Detected Features:</strong>
+        <ul class="list-disc list-inside mt-2 space-y-1" id="featuresList">
+          <!-- Features will be listed here -->
+        </ul>
+      </div>
+    </section>
+  </main>
+</body>
+
+<script>
+  alert('{{data}}')
+</script>
+
+</html>
